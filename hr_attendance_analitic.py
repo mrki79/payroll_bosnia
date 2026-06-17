@@ -56,7 +56,7 @@ class HrAttendanceAnalitic(models.Model):
             if rec.sati > 24:
                 raise ValidationError(_('Broj sati ne može biti veći od 24!'))
 
-    @api.constrains('datum')
+    @api.constrains('datum', 'sati', 'employee_id')
     def _check_datum(self):
         """Provjera da radnik nema više od 24 sata na isti datum"""
         for rec in self:
